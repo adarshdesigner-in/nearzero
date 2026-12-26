@@ -25,7 +25,7 @@ RUN bun build shot.ts --target=bun --outdir=/out
 # ---------------------------------------------------------------------------------------------
 FROM oven/bun:${BUN_VERSION}-alpine
 
-ARG VERSION=1.4.10
+ARG VERSION=1.4.11
 ARG REVISION=unknown
 ARG SOURCE=https://github.com/nearzerohq/nearzero
 
