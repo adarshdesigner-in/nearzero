@@ -205,4 +205,4 @@ bun run dev                                      # control plane on :4100, conso
 
 ## License
 
-Copyright 2026 Nearzero Systems. Licensed under the GNU Affero General Public License v3.0 (AGPL-3.0-only); see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE). Releases up to and including 1.4.4 were published under the Apache License 2.0 and stay under it.
+Copyright 2026 Nearzero LLC. Licensed under the GNU Affero General Public License v3.0 (AGPL-3.0-only); see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE). Releases up to and including 1.4.4 were published under the Apache License 2.0 and stay under it.

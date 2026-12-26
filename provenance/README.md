@@ -5,4 +5,4 @@ These files record how Nearzero 1.0 was built as a clean-room implementation, an
 - `rounds-2-3.md` covers the later parity rounds;
 - `LOG.md` lists every piece of work, with who did it and what it was built from.
 
-The public repository starts from a single commit. The commit hashes these reports name belong to the development history, which Nearzero Systems keeps.
+The public repository starts from a single commit. The commit hashes these reports name belong to the development history, which Nearzero LLC keeps.
