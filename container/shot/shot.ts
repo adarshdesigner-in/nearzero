@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 /**
- * The entry point of Nearzero's screenshot image (ghcr.io/nearzero-systems/nearzero-shot, spec
+ * The entry point of Nearzero's screenshot image (ghcr.io/nearzerohq/nearzero-shot, spec
  * 43): opens one address in headless Chromium and writes a WebP image of what it shows to
  * standard output.
  *

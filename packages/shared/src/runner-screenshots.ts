@@ -13,7 +13,7 @@ import { z } from "zod";
  */
 
 /** The browser image's repository; its tag is the runner's own version (release.yml builds it). */
-export const SCREENSHOT_IMAGE_REPOSITORY = "ghcr.io/nearzero-systems/nearzero-shot";
+export const SCREENSHOT_IMAGE_REPOSITORY = "ghcr.io/nearzerohq/nearzero-shot";
 
 /** The browser image a runner of this version runs. */
 export function screenshotImage(version: string): string {

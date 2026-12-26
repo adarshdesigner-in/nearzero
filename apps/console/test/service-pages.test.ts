@@ -152,7 +152,7 @@ describe("the Services page (spec 42.5)", () => {
 
 describe("The license (spec 42.6, 50.6)", () => {
   test("Settings links the release's source; the account menu doesn't (spec 50.6)", () => {
-    expect(sourceUrl("1.4.7")).toBe("https://github.com/Nearzero-systems/nearzero/tree/v1.4.7");
+    expect(sourceUrl("1.4.7")).toBe("https://github.com/nearzerohq/nearzero/tree/v1.4.7");
     expect(read("components/shell/UserMenu.astro")).not.toContain("sourceUrl");
     const about = read("pages/[workspace]/dashboard/settings/index.astro");
     expect(about).toMatch(/href=\{sourceUrl\([^>]*>\s*AGPL 3\.0\s*<\/a>/);

@@ -35,7 +35,7 @@ The control plane sends `site.screenshot { serviceId, container, port }` to the 
 
 ## 43.3 The image
 
-- `ghcr.io/nearzero-systems/nearzero-shot:<version>`, built from `container/shot/Dockerfile` by every release for amd64 and arm64, next to the main image (`.github/workflows/release.yml`: `shot-image`, then `shot-image-tag`, which waits for the notices check and checks both architectures are there; publishing waits for it).
+- `ghcr.io/nearzerohq/nearzero-shot:<version>`, built from `container/shot/Dockerfile` by every release for amd64 and arm64, next to the main image (`.github/workflows/release.yml`: `shot-image`, then `shot-image-tag`, which waits for the notices check and checks both architectures are there; publishing waits for it).
 - Alpine with Bun, Chromium, and fonts: Noto, Noto CJK, Noto Color Emoji, and Liberation (the widths of Arial, Times New Roman and Courier New). Its own unprivileged user, 10001. The font cache is built into the image.
 - **The entry point** is `container/shot/shot.ts`, bundled: `nearzero-shot <address> [width] [height] [scale]`. It starts Chromium headless, drives it over the DevTools protocol on a loopback port, and waits until the page's network is idle (then half a second for the last paint), or 4 seconds after the load event, or 20 seconds at most. It writes the image to standard output. Exit codes: 2 for bad arguments (only http and https), 3 when the address doesn't answer (with Chromium's reason, like `net::ERR_CONNECTION_REFUSED`), 4 when the page took too long.
 - **Chromium's own sandbox is off** (`--no-sandbox`): it needs kernel rights the container is built not to give. The container is the sandbox (43.2). Chromium also refuses DevTools connections from pages, so a page can't reach the protocol.

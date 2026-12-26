@@ -53,7 +53,7 @@ To upgrade, run the same command again. Your settings and data stay, and each se
 <details>
 <summary>Install a pinned version and check it first</summary>
 
-Pick any version from [Releases](https://github.com/Nearzero-systems/nearzero/releases):
+Pick any version from [Releases](https://github.com/nearzerohq/nearzero/releases):
 
 ```bash
 VERSION=1.4.10

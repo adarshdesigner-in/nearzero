@@ -15,9 +15,7 @@ describe("Feedback and the menu's bottom (spec 50.18)", () => {
     const link = new URL(
       feedbackIssue(`${GITHUB_URL}/issues/new`, "Add a dark map?\nThe countries map.", "1.4.7"),
     );
-    expect(link.origin + link.pathname).toBe(
-      "https://github.com/Nearzero-systems/nearzero/issues/new",
-    );
+    expect(link.origin + link.pathname).toBe("https://github.com/nearzerohq/nearzero/issues/new");
     expect(link.searchParams.get("title")).toBe("Add a dark map?");
     expect(link.searchParams.get("body")).toBe(
       "Add a dark map?\nThe countries map.\n\nNearzero 1.4.7",

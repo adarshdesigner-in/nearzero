@@ -23,7 +23,13 @@ set -o pipefail
 # --- Release constants (the release script stamps the first two) ------------------------------
 
 NZ_VERSION="1.4.10"
-NZ_IMAGE_REPOSITORY="ghcr.io/nearzero-systems/nearzero"
+NZ_IMAGE_REPOSITORY="ghcr.io/nearzerohq/nearzero"
+
+# Where the official image was published up to 1.4.10, and where it is published now. An install
+# that still names the earlier address moves forward like any official image (spec 03 3.2), but
+# only with the official installer: one stamped for another repository leaves it alone.
+NZ_FORMER_IMAGE_REPOSITORY="ghcr.io/nearzero-systems/nearzero"
+NZ_FORMER_IMAGE_MOVED_TO="ghcr.io/nearzerohq/nearzero"
 
 NZ_INSTALL_COMMAND="curl -fsSL https://cdn.nearzero.dev/install.sh | sudo bash"
 NZ_DEFAULT_POSTGRES_IMAGE="postgres:18.6-alpine"
@@ -1378,6 +1384,15 @@ REDIS_URL isn't needed: Nearzero 1.0 keeps its jobs in PostgreSQL, so it was lef
       case "$saved" in
         "$NZ_IMAGE_REPOSITORY":*)
           nz_version_newer "$NZ_VERSION" "${saved##*:}" || image="$saved"
+          ;;
+        "$NZ_FORMER_IMAGE_REPOSITORY":*)
+          # The official image under its earlier address: a newer installer moves it to the
+          # current address, at this version. A release that isn't older stays where it was
+          # published, and so does everything when this installer isn't the official one.
+          if [ "$NZ_IMAGE_REPOSITORY" != "$NZ_FORMER_IMAGE_MOVED_TO" ] ||
+            ! nz_version_newer "$NZ_VERSION" "${saved##*:}"; then
+            image="$saved"
+          fi
           ;;
         *) image="$saved" ;;
       esac

@@ -124,7 +124,7 @@ export function stamp(installText: string, version: string, imageRepository: str
   }
   if (!/^[a-z0-9.-]+(:\d+)?(\/[a-z0-9._-]+)+$/.test(imageRepository)) {
     throw new Error(
-      `"${imageRepository}" isn't an image repository like ghcr.io/nearzero-systems/nearzero.`,
+      `"${imageRepository}" isn't an image repository like ghcr.io/nearzerohq/nearzero.`,
     );
   }
   return installText

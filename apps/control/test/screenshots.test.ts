@@ -301,12 +301,9 @@ describe("screenshots of deployed sites (spec 43)", () => {
         );
       },
       async () => {
-        throw Object.assign(
-          new Error("ghcr.io/nearzero-systems/nearzero-shot couldn't be pulled"),
-          {
-            code: "failed",
-          },
-        );
+        throw Object.assign(new Error("ghcr.io/nearzerohq/nearzero-shot couldn't be pulled"), {
+          code: "failed",
+        });
       },
       async () => {
         throw Object.assign(new Error("The screenshot took over 30 seconds."), { code: "timeout" });

@@ -79,7 +79,7 @@ describe("imageInfo", () => {
 
 describe("the screenshot command's answer and image", () => {
   test("the image is the runner's own version's", () => {
-    expect(screenshotImage("1.4.6")).toBe("ghcr.io/nearzero-systems/nearzero-shot:1.4.6");
+    expect(screenshotImage("1.4.6")).toBe("ghcr.io/nearzerohq/nearzero-shot:1.4.6");
   });
 
   test("an answer carries at most the size limit, in base64", () => {

@@ -22,11 +22,11 @@ import {
  * This only writes files; publishing them is the release workflow's job.
  *
  *   bun installer/scripts/release.ts [--version 1.0.0]
- *                                    [--image-repository ghcr.io/nearzero-systems/nearzero]
+ *                                    [--image-repository ghcr.io/nearzerohq/nearzero]
  *                                    [--out installer/dist/release]
  */
 
-const DEFAULT_REPOSITORY = "ghcr.io/nearzero-systems/nearzero";
+const DEFAULT_REPOSITORY = "ghcr.io/nearzerohq/nearzero";
 
 export interface ReleaseFile {
   path: string;

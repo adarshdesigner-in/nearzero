@@ -63,7 +63,7 @@ The page reaches only the app and the public internet. Every connection Chromium
 
 ## The image
 
-`ghcr.io/nearzero-systems/nearzero-shot:<version>`, the same version as the runner that runs it, built by every release for amd64 and arm64 from `container/shot/Dockerfile`: Alpine with Bun, Chromium and fonts for Latin, CJK and emoji text (Noto, Noto CJK, Noto Color Emoji, Liberation), an unprivileged user, and `container/shot/shot.ts` as its entry point:
+`ghcr.io/nearzerohq/nearzero-shot:<version>`, the same version as the runner that runs it, built by every release for amd64 and arm64 from `container/shot/Dockerfile`: Alpine with Bun, Chromium and fonts for Latin, CJK and emoji text (Noto, Noto CJK, Noto Color Emoji, Liberation), an unprivileged user, and `container/shot/shot.ts` as its entry point:
 
 ```
 nearzero-shot <address> [width] [height] [scale]   # http or https only; defaults 1280 800 0.5

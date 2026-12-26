@@ -9,7 +9,7 @@ export const DOCS_URL = "https://nearzero.dev/docs";
 export const SUPPORT_EMAIL = "support@nearzero.dev";
 export const SUPPORT_URL = `mailto:${SUPPORT_EMAIL}`;
 export const DISCORD_URL = "https://discord.gg/CmnygJepAn";
-export const GITHUB_URL = "https://github.com/Nearzero-systems/nearzero";
+export const GITHUB_URL = "https://github.com/nearzerohq/nearzero";
 /** Nearzero's profile on X. Its icon shows in the menu once there is an address. */
 export const X_URL: string | null = null;
 

@@ -108,7 +108,7 @@ FROM oven/bun:${BUN_VERSION}-alpine AS runtime
 
 ARG VERSION=1.4.10
 ARG REVISION=unknown
-ARG SOURCE=https://github.com/Nearzero-systems/nearzero
+ARG SOURCE=https://github.com/nearzerohq/nearzero
 
 LABEL org.opencontainers.image.title="Nearzero" \
       org.opencontainers.image.description="Nearzero control plane and console" \

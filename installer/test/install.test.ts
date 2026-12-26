@@ -11,6 +11,7 @@ import {
   readEmbedded,
   readRegion,
   readSources,
+  stamp,
 } from "../scripts/files.ts";
 import { runBash } from "./support/bash.ts";
 
@@ -42,10 +43,14 @@ interface Run {
   out: string;
 }
 
-async function dryRun(env: Record<string, string>, savedEnv?: string): Promise<Run> {
+async function dryRun(
+  env: Record<string, string>,
+  savedEnv?: string,
+  installer: string = PATHS.install,
+): Promise<Run> {
   const installDir = await mkdtemp(join(dir, "run-"));
   if (savedEnv !== undefined) await writeFile(join(installDir, ".env"), savedEnv);
-  const child = Bun.spawn(["bash", PATHS.install], {
+  const child = Bun.spawn(["bash", installer], {
     env: {
       PATH: process.env.PATH ?? "/usr/bin:/bin",
       NEARZERO_DRY_RUN: "true",
@@ -76,7 +81,7 @@ async function callFunction(script: string): Promise<Run> {
 
 const SAVED = `# Nearzero settings
 NEARZERO_VERSION=0.9.0
-NEARZERO_IMAGE=ghcr.io/nearzero-systems/nearzero:0.9.0
+NEARZERO_IMAGE=ghcr.io/nearzerohq/nearzero:0.9.0
 NEARZERO_DATA_MODE=local
 NEARZERO_DATABASE_PASSWORD=kept-database-password-0123456789
 NEARZERO_AUTH_SECRET=kept-auth-secret-0123456789abcdefghijklmnop
@@ -228,7 +233,7 @@ describe("a first install", () => {
     // 1.0's own database container, never 0.1.x's name (spec 29.5).
     expect(run.out).toContain("DATABASE_URL=postgres://nearzero:********@nearzero1-postgres");
     expect(run.out).toContain("COMPOSE_PROFILES=database,router");
-    expect(run.out).toContain("NEARZERO_IMAGE=ghcr.io/nearzero-systems/nearzero:");
+    expect(run.out).toContain("NEARZERO_IMAGE=ghcr.io/nearzerohq/nearzero:");
     expect(run.out).toContain("Console: http://192.0.3.10:4321");
     // Server metrics are kept for 2 days unless the install says otherwise (spec 14.1).
     expect(run.out).toMatch(/NEARZERO_METRICS_RETENTION_DAYS=2$/m);
@@ -359,7 +364,7 @@ describe("a rerun (upgrade)", () => {
     expect(run.out).toContain("NEARZERO_DATABASE_PASSWORD=(kept)");
     expect(run.out).toContain("NEARZERO_MANAGEMENT_HOSTNAME=nearzero.example.com");
     expect(run.out).toContain("and 1 line(s) of your own, carried forward");
-    expect(run.out).not.toContain("NEARZERO_IMAGE=ghcr.io/nearzero-systems/nearzero:0.9.0");
+    expect(run.out).not.toContain("NEARZERO_IMAGE=ghcr.io/nearzerohq/nearzero:0.9.0");
     expect(run.out).not.toContain("secret-value-that-is-never-printed");
     expect(run.out).not.toContain("kept-auth-secret");
   });
@@ -367,17 +372,63 @@ describe("a rerun (upgrade)", () => {
   test("keeps a newer official image and any custom image", async () => {
     const newer = await dryRun(
       {},
-      SAVED.replace(
-        "ghcr.io/nearzero-systems/nearzero:0.9.0",
-        "ghcr.io/nearzero-systems/nearzero:99.0.0",
-      ),
+      SAVED.replace("ghcr.io/nearzerohq/nearzero:0.9.0", "ghcr.io/nearzerohq/nearzero:99.0.0"),
     );
-    expect(newer.out).toContain("NEARZERO_IMAGE=ghcr.io/nearzero-systems/nearzero:99.0.0");
+    expect(newer.out).toContain("NEARZERO_IMAGE=ghcr.io/nearzerohq/nearzero:99.0.0");
     const custom = await dryRun(
       {},
-      SAVED.replace("ghcr.io/nearzero-systems/nearzero:0.9.0", "registry.example.com/mine:7"),
+      SAVED.replace("ghcr.io/nearzerohq/nearzero:0.9.0", "registry.example.com/mine:7"),
     );
     expect(custom.out).toContain("NEARZERO_IMAGE=registry.example.com/mine:7");
+  });
+
+  test("moves an install from the official image's earlier address to the current one", async () => {
+    // Releases up to 1.4.10 were published at this address, so installs made from them name it.
+    const former = "ghcr.io/nearzero-systems/nearzero";
+    const saved = (tag: string) =>
+      SAVED.replace("ghcr.io/nearzerohq/nearzero:0.9.0", `${former}:${tag}`);
+
+    const older = await dryRun({}, saved("0.9.0"));
+    expect(older.code).toBe(0);
+    expect(older.out).toContain("this run upgrades it and keeps its settings");
+    expect(older.out).toContain(`NEARZERO_IMAGE=ghcr.io/nearzerohq/nearzero:${INSTALLER_VERSION}`);
+    expect(older.out).not.toContain(`NEARZERO_IMAGE=${former}`);
+
+    // A release that isn't older than this installer stays where it was published.
+    const same = await dryRun({}, saved(INSTALLER_VERSION));
+    expect(same.out).toContain(`NEARZERO_IMAGE=${former}:${INSTALLER_VERSION}`);
+    const newer = await dryRun({}, saved("99.0.0"));
+    expect(newer.out).toContain(`NEARZERO_IMAGE=${former}:99.0.0`);
+
+    // A digest is a choice somebody made, at either address.
+    const pinned = await dryRun(
+      {},
+      SAVED.replace("ghcr.io/nearzerohq/nearzero:0.9.0", `${former}@sha256:${"a".repeat(64)}`),
+    );
+    expect(pinned.out).toContain(`NEARZERO_IMAGE=${former}@sha256:`);
+  });
+
+  test("an installer published from another repository leaves the earlier official image", async () => {
+    const former = "ghcr.io/nearzero-systems/nearzero";
+    const other = join(dir, "install-from-another-repository.sh");
+    await writeFile(
+      other,
+      stamp(readFileSync(PATHS.install, "utf8"), INSTALLER_VERSION, "registry.example.com/team/nz"),
+    );
+    const run = await dryRun(
+      {},
+      SAVED.replace("ghcr.io/nearzerohq/nearzero:0.9.0", `${former}:0.9.0`),
+      other,
+    );
+    expect(run.code).toBe(0);
+    expect(run.out).toContain(`NEARZERO_IMAGE=${former}:0.9.0`);
+    // Its own image still moves forward, as before.
+    const own = await dryRun(
+      {},
+      SAVED.replace("ghcr.io/nearzerohq/nearzero:0.9.0", "registry.example.com/team/nz:0.9.0"),
+      other,
+    );
+    expect(own.out).toContain(`NEARZERO_IMAGE=registry.example.com/team/nz:${INSTALLER_VERSION}`);
   });
 
   test("B2-24: an older official router image moves forward; a newer or custom one stays", async () => {
@@ -1563,7 +1614,7 @@ describe("images from a private registry, and Docker Hub with a login (C2-17)", 
       `${home}/.docker login\n`,
     );
     expect((await which("postgres:18.6-alpine")).out).toBe(`${home}/.docker login\n`);
-    expect((await which("ghcr.io/nearzero-systems/nearzero:1.0.0")).out).toBe("none\n");
+    expect((await which("ghcr.io/nearzerohq/nearzero:1.0.0")).out).toBe("none\n");
     expect(
       (
         await callFunction(
@@ -1573,9 +1624,7 @@ describe("images from a private registry, and Docker Hub with a login (C2-17)", 
     ).toBe("localhost:5000\ndocker.io\ndocker.io\n");
     // A credential store holds logins outside the file: the CLI is used.
     await writeFile(join(home, ".docker/config.json"), JSON.stringify({ credsStore: "pass" }));
-    expect((await which("ghcr.io/nearzero-systems/nearzero:1.0.0")).out).toBe(
-      `${home}/.docker login\n`,
-    );
+    expect((await which("ghcr.io/nearzerohq/nearzero:1.0.0")).out).toBe(`${home}/.docker login\n`);
   });
 
   test("an image that can't be downloaded but is already on this server is used", async () => {

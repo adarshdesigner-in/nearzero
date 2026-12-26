@@ -164,7 +164,7 @@ describe("site.screenshot (spec 43)", () => {
     expect(answer).toMatchObject({ contentType: "image/png", width: 640, height: 400 });
     expect(imageInfo(new Uint8Array(Buffer.from(answer.data, "base64")))?.width).toBe(640);
     // The image of the runner's own version, pulled once and noted for uninstall.
-    const image = `ghcr.io/nearzero-systems/nearzero-shot:${VERSION}`;
+    const image = `ghcr.io/nearzerohq/nearzero-shot:${VERSION}`;
     expect(fake.pulled).toEqual([image]);
     expect(fake.brought).toEqual([image]);
     // A browser container a stopped runner left is removed first.

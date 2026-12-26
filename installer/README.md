@@ -24,7 +24,7 @@ The published installer is one file: `compose.yml` and `nearzero` travel inside 
 
 Command output goes to `/opt/nearzero/install.log` (mode 0600); `NEARZERO_VERBOSE=true` shows it too. A failed step prints the log's last 25 lines; a failed start prints the services' states and their last 60 log lines.
 
-A rerun is an upgrade: it keeps every saved value and any `KEY=value` lines added to `.env` (never evaluated or printed), stops on a malformed or duplicate line and names it, and refuses to change a saved console hostname, platform domain or DNS zone without the migration steps. The Nearzero image moves to the installer's version only when that is newer; custom images stay. The router belongs to the host's runner, which keeps it through upgrades and recreates it only when its settings change, so apps keep answering.
+A rerun is an upgrade: it keeps every saved value and any `KEY=value` lines added to `.env` (never evaluated or printed), stops on a malformed or duplicate line and names it, and refuses to change a saved console hostname, platform domain or DNS zone without the migration steps. The Nearzero image moves to the installer's version only when that is newer; custom images stay. An install that still names the image's earlier address, `ghcr.io/nearzero-systems/nearzero` (releases up to 1.4.10), moves to `ghcr.io/nearzerohq/nearzero` the same way. The router belongs to the host's runner, which keeps it through upgrades and recreates it only when its settings change, so apps keep answering.
 
 On Alpine, install `bash`, `curl` and `sudo` first (`apk add bash curl sudo`): the install command pipes into bash.
 
@@ -95,7 +95,7 @@ The router isn't in `compose.yml`: the host's runner (the `runner` service, the 
 
 ## Releases
 
-`bun installer/scripts/release.ts --version 1.0.0 --image-repository ghcr.io/nearzero-systems/nearzero --out <dir>` writes `install.sh`, `uninstall.sh` and a `.sha256` beside each, at the top (latest) and under `v1.0.0/` (pinned). Without `--image-repository` the files name `ghcr.io/nearzero-systems/nearzero`, the same image the release workflow publishes: it names the image after the GitHub repository, lowercased (`Nearzero-systems/nearzero` becomes `nearzero-systems/nearzero`). The release workflow publishes them only after every image the installer references exists for amd64 and arm64. To pin and check a version:
+`bun installer/scripts/release.ts --version 1.0.0 --image-repository ghcr.io/nearzerohq/nearzero --out <dir>` writes `install.sh`, `uninstall.sh` and a `.sha256` beside each, at the top (latest) and under `v1.0.0/` (pinned). Without `--image-repository` the files name `ghcr.io/nearzerohq/nearzero`, the same image the release workflow publishes: it names the image after the GitHub repository, lowercased (`nearzerohq/nearzero` publishes `ghcr.io/nearzerohq/nearzero`). The release workflow publishes them only after every image the installer references exists for amd64 and arm64. To pin and check a version:
 
 ```sh
 curl -fsSLO https://cdn.nearzero.dev/v1.0.0/install.sh

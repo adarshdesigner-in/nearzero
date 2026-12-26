@@ -12,7 +12,7 @@ name: Release
 #      image the installer references is confirmed for both architectures;
 #   5. THIRD_PARTY_NOTICES (spec 32.16), checked against what the release really bundles; the
 #      image carries it at /app/THIRD_PARTY_NOTICES and the GitHub release attaches it;
-#   6. the screenshot image (spec 43), ghcr.io/nearzero-systems/nearzero-shot at the same version,
+#   6. the screenshot image (spec 43), ghcr.io/nearzerohq/nearzero-shot at the same version,
 #      for amd64 and arm64: the browser each runner of this version takes screenshots of deployed
 #      sites with (container/shot/Dockerfile), covered by the same THIRD_PARTY_NOTICES;
 #   7. publishing, behind the "release" environment's approval. A version with a pre-release part
@@ -54,9 +54,9 @@ jobs:
           # release); stops when the tag isn't a version or doesn't match VERSION in
           # packages/shared/src/version.ts. Tested in scripts/release/version.test.ts.
           bun scripts/release/version.ts "$GITHUB_REF_NAME" >> "$GITHUB_OUTPUT"
-          # GHCR names are lowercase: Nearzero-systems/nearzero publishes
-          # ghcr.io/nearzero-systems/nearzero, the installer's default (NZ_IMAGE_REPOSITORY in
-          # installer/install.sh).
+          # The image is published under the repository's own name, in lowercase as GHCR
+          # requires: nearzerohq/nearzero publishes ghcr.io/nearzerohq/nearzero, the installer's
+          # default (NZ_IMAGE_REPOSITORY in installer/install.sh).
           echo "repository=ghcr.io/$(echo "$REPOSITORY" | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_OUTPUT"
 
   # The country table Analytics looks request countries up in (spec 32.20), rebuilt for every

@@ -99,7 +99,7 @@ describe("a task's shell on the server", () => {
 
 describe("tasks on the Nearzero host (B2-03)", () => {
   test("the nsenter helper runs as root, whatever user the runner's image runs as", () => {
-    const config = hostHelperConfig("ghcr.io/nearzero-systems/nearzero:1.0.0", {
+    const config = hostHelperConfig("ghcr.io/nearzerohq/nearzero:1.0.0", {
       runId: "run-1",
       shell: "/bin/sh",
       flags: [],
@@ -111,7 +111,7 @@ describe("tasks on the Nearzero host (B2-03)", () => {
   });
 
   test("R3-28: they run as root from /root, as before", () => {
-    const config = hostHelperConfig("ghcr.io/nearzero-systems/nearzero:1.0.0", {
+    const config = hostHelperConfig("ghcr.io/nearzerohq/nearzero:1.0.0", {
       runId: "run-1",
       shell: "bash",
       flags: [],

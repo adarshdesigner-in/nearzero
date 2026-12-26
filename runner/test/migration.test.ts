@@ -400,7 +400,7 @@ describe("a moved stack's 0.1.x copy comes back from its own files (spec 29.5)",
         removeContainer: async (id: string) => {
           removed.push(id);
         },
-        json: async () => ({ Config: { Image: "ghcr.io/nearzero-systems/nearzero:1.0.0" } }),
+        json: async () => ({ Config: { Image: "ghcr.io/nearzerohq/nearzero:1.0.0" } }),
       },
     };
     const run = async (spec: { argv: string[]; cwd?: string }) => {
@@ -462,7 +462,7 @@ describe("a moved stack's 0.1.x copy comes back from its own files (spec 29.5)",
     expect(argv[argv.indexOf("--user") + 1]).toBe("0:0");
     expect(f.ran[0]?.argv).toContain("/opt/stacks/shop:/opt/stacks/shop:ro");
     expect(f.ran[0]?.argv).toContain("dev.nearzero.edition=1");
-    expect(f.ran[0]?.argv).toContain("ghcr.io/nearzero-systems/nearzero:1.0.0");
+    expect(f.ran[0]?.argv).toContain("ghcr.io/nearzerohq/nearzero:1.0.0");
     // No env file outside the folder: the script gets an empty one and runs Compose as given.
     expect(f.ran[0]?.argv.slice(-8)).toEqual([
       "",

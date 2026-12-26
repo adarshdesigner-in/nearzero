@@ -4,7 +4,7 @@
 
 Please report a security problem in Nearzero privately, through GitHub's private vulnerability reporting. Don't open a public issue, pull request or discussion about it.
 
-1. Open the repository's **Security** tab and choose **Report a vulnerability**, or go straight to <https://github.com/Nearzero-systems/nearzero/security/advisories/new>.
+1. Open the repository's **Security** tab and choose **Report a vulnerability**, or go straight to <https://github.com/nearzerohq/nearzero/security/advisories/new>.
 2. Describe the problem: which part it is in (the console, the control plane, the runner, the installer or the image), the Nearzero version (under Settings → About in the console, and on the first line of every deployment log), what someone could do with it, and the steps to reproduce it.
 3. Send it. Only you and the maintainers can see the report and the conversation on it.
 

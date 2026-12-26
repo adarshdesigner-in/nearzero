@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 #
-# The screenshot image (spec 43): ghcr.io/nearzero-systems/nearzero-shot:<version>, the browser
+# The screenshot image (spec 43): ghcr.io/nearzerohq/nearzero-shot:<version>, the browser
 # Nearzero's runners take screenshots of deployed sites with. Chromium, fonts for Latin, CJK and
 # emoji text, and container/shot/shot.ts, which opens one address, waits for the page to settle
 # and writes the image (WebP) to standard output. A runner runs the image of its own version,
@@ -27,7 +27,7 @@ FROM oven/bun:${BUN_VERSION}-alpine
 
 ARG VERSION=1.4.10
 ARG REVISION=unknown
-ARG SOURCE=https://github.com/Nearzero-systems/nearzero
+ARG SOURCE=https://github.com/nearzerohq/nearzero
 
 LABEL org.opencontainers.image.title="Nearzero screenshots" \
       org.opencontainers.image.description="The browser Nearzero takes screenshots of deployed sites with" \

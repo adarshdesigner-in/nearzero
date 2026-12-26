@@ -578,7 +578,7 @@ describe("the shell", () => {
       expect(links).toContain(`Documentation https://nearzero.dev/docs ${outside}`);
       expect(links).toContain(`Get support on Discord https://discord.gg/CmnygJepAn ${outside}`);
       expect(links).toContain(
-        `Nearzero on GitHub https://github.com/Nearzero-systems/nearzero ${outside}`,
+        `Nearzero on GitHub https://github.com/nearzerohq/nearzero ${outside}`,
       );
 
       // Feedback: an empty message is refused; a written one goes to a new GitHub issue.
@@ -593,7 +593,7 @@ describe("the shell", () => {
       await message.fill("The map is great");
       const [issue] = await Promise.all([context.waitForEvent("page"), post.click()]);
       const address = new URL(issue.url());
-      expect(address.pathname).toBe("/Nearzero-systems/nearzero/issues/new");
+      expect(address.pathname).toBe("/nearzerohq/nearzero/issues/new");
       expect(address.searchParams.get("title")).toBe("The map is great");
       expect(address.searchParams.get("body")).toMatch(/^The map is great\n\nNearzero \d/);
       await issue.close();

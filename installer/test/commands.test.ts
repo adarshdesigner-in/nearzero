@@ -2101,7 +2101,7 @@ describe("release files", () => {
       ]);
       const pinned = await Bun.file(join(out, "v1.0.0", "install.sh")).text();
       expect(pinned).toContain('NZ_VERSION="1.0.0"');
-      expect(pinned).toContain('NZ_IMAGE_REPOSITORY="ghcr.io/nearzero-systems/nearzero"');
+      expect(pinned).toContain('NZ_IMAGE_REPOSITORY="ghcr.io/nearzerohq/nearzero"');
       expect(await Bun.file(join(out, "v1.0.0", "install.sh.sha256")).text()).toBe(
         checksumLine("install.sh", pinned),
       );
