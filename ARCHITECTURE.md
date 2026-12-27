@@ -25,6 +25,7 @@ How Nearzero 1.0 is put together. Everything here is derived from [`spec/`](spec
 | `packages/shared` | The product version, the API error shape, request and response schemas, configuration schemas |
 | `installer` | `install.sh`, `uninstall.sh` and the `nearzero` server command (from M1) |
 | `e2e` | End-to-end suites; their work folders (`e2e/.work`) hold throwaway secrets and never reach an image |
+| `docs/api` | Control plane API reference ([index](docs/api/README.md)) |
 
 ## Control plane
 
