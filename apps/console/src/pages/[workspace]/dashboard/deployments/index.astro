@@ -94,6 +94,13 @@ const inPanel = [
       ]
     : []),
 ];
+const hasFilters = Boolean(
+  query.search ||
+    query.project ||
+    query.environment ||
+    (query.status && query.status !== "all") ||
+    (query.type && query.type !== "all"),
+);
 // What a row's ⓘ holds (spec 21.14): where it ran, its source and how it was started.
 const rowFacts = (item: DeploymentView): [string, string][] =>
   [
@@ -177,7 +184,13 @@ const rowFacts = (item: DeploymentView): [string, string][] =>
         failure ? (
           <EmptyState title="Could not load deployments" text={failure} />
         ) : !page || page.deployments.length === 0 ? (
-          <EmptyState title="No deployments found" text="Deployment history and queued deployments appear here." />
+          hasFilters ? (
+            <EmptyState title="No deployments match" text="Try adjusting your search or filters.">
+              <Button variant="outline" href={base}>Clear filters</Button>
+            </EmptyState>
+          ) : (
+            <EmptyState title="No deployments found" text="Deployment history and queued deployments appear here." />
+          )
         ) : (
           <div class="nz-card nz-deploys-card">
             <TableWrap label="Deployments" class="nz-deployments-table nz-table-wrap--flush">
