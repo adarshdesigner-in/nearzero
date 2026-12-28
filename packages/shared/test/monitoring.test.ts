@@ -2,9 +2,9 @@ import { describe, expect, test } from "bun:test";
 import {
   ALERT_QUIET_MS,
   type AlertState,
-  INITIAL_ALERT_STATE,
   alertSentence,
   gigabytes,
+  INITIAL_ALERT_STATE,
   memoryPercent,
   sampleTimeText,
   stepAlert,
@@ -100,8 +100,6 @@ describe("thresholds and figures", () => {
     expect(gigabytes(1.5 * 1024 ** 3)).toBe("1.5 GB");
   });
   test("sampleTimeText formats timestamps in UTC", () => {
-    expect(sampleTimeText(Date.parse("2026-11-28T14:05:09Z"))).toBe(
-      "2026-11-28 14:05:09 UTC",
-    );
+    expect(sampleTimeText(Date.parse("2026-11-28T14:05:09Z"))).toBe("2026-11-28 14:05:09 UTC");
   });
 });
