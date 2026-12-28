@@ -30,10 +30,9 @@ describe("preview rules", () => {
 
   test("previewBases falls back to the app branch when no base branches are configured", () => {
     expect(previewBases(DEFAULT_PREVIEW_SETTINGS, "main")).toEqual(["main"]);
-    expect(previewBases({ ...DEFAULT_PREVIEW_SETTINGS, baseBranches: ["release", "main"] }, "dev")).toEqual([
-      "release",
-      "main",
-    ]);
+    expect(
+      previewBases({ ...DEFAULT_PREVIEW_SETTINGS, baseBranches: ["release", "main"] }, "dev"),
+    ).toEqual(["release", "main"]);
   });
 
   test("previewLimitNote pluralizes open previews properly", () => {
