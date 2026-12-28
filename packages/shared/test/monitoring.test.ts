@@ -3,7 +3,10 @@ import {
   ALERT_QUIET_MS,
   type AlertState,
   INITIAL_ALERT_STATE,
+  alertSentence,
+  gigabytes,
   memoryPercent,
+  sampleTimeText,
   stepAlert,
   thresholdProblem,
   uptimeText,
@@ -83,5 +86,22 @@ describe("thresholds and figures", () => {
     expect(uptimeText(40)).toBe("40 seconds");
     expect(uptimeText(3 * 3600 + 120)).toBe("3 hours, 2 minutes");
     expect(uptimeText(2 * 86400 + 3600)).toBe("2 days, 1 hour");
+  });
+  test("alertSentence rounds the value and prints the threshold as given", () => {
+    expect(alertSentence("web-1", "cpu", 92.6, 50)).toBe(
+      "CPU on web-1 is at 93%, above its 50% threshold.",
+    );
+    expect(alertSentence("web-1", "memory", 84.4, 75.5)).toBe(
+      "Memory on web-1 is at 84%, above its 75.5% threshold.",
+    );
+  });
+  test("gigabytes formats zero and fractional binary gigabytes to one decimal", () => {
+    expect(gigabytes(0)).toBe("0.0 GB");
+    expect(gigabytes(1.5 * 1024 ** 3)).toBe("1.5 GB");
+  });
+  test("sampleTimeText formats timestamps in UTC", () => {
+    expect(sampleTimeText(Date.parse("2026-11-28T14:05:09Z"))).toBe(
+      "2026-11-28 14:05:09 UTC",
+    );
   });
 });
