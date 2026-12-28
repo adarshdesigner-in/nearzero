@@ -35,12 +35,16 @@ describe("status page rules", () => {
     expect(stateText("nodata")).toBe("No data yet");
   });
 
-  test("lastCheckedText covers unchecked, just now, seconds, and minutes", () => {
-    const now = 1_000_000;
+  test("lastCheckedText covers unchecked, just now, seconds, minutes, and hours", () => {
+    const now = 100_000_000;
     expect(lastCheckedText(null, now)).toBe("Checked every minute. Not checked yet.");
     expect(lastCheckedText(now - 2_000, now)).toContain("just now");
     expect(lastCheckedText(now - 25_000, now)).toContain("25 seconds ago");
     expect(lastCheckedText(now - 90_000, now)).toContain("1 minute ago");
     expect(lastCheckedText(now - 5 * 60_000, now)).toContain("5 minutes ago");
+    expect(lastCheckedText(now - 60 * 60_000, now)).toContain("1 hour ago");
+    expect(lastCheckedText(now - 2 * 60 * 60_000, now)).toContain("2 hours ago");
+    // A server whose clock runs a little ahead.
+    expect(lastCheckedText(now + 3_000, now)).toContain("just now");
   });
 });
