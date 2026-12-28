@@ -6,6 +6,7 @@ import type {
 } from "../src/lib/data/operations-types.ts";
 import {
   countText,
+  deploymentsEmptyState,
   deploymentsQuery,
   environmentChoices,
   loadDeployments,
@@ -318,6 +319,31 @@ describe("deployments (spec 11)", () => {
     const plain = deploymentsQuery(new URLSearchParams("project=a%20b&environment=all"));
     expect(plain.project).toBeUndefined();
     expect(plain.environment).toBeUndefined();
+  });
+
+  test("an empty list says nothing matches only while a search or filter is on", () => {
+    const words = (address: string) =>
+      deploymentsEmptyState(deploymentsQuery(new URLSearchParams(address)));
+    for (const address of ["", "status=all&type=all", "page=3&pageSize=25", "q=%20"]) {
+      expect(words(address)).toEqual({
+        title: "No deployments found",
+        text: "Deployment history and queued deployments appear here.",
+        filtered: false,
+      });
+    }
+    for (const address of [
+      "q=web",
+      "project=p-1",
+      "environment=production",
+      "status=failed",
+      "type=database",
+    ]) {
+      expect(words(address)).toEqual({
+        title: "No deployments match",
+        text: "Try adjusting your search or filters.",
+        filtered: true,
+      });
+    }
   });
 
   test("project and environment filters read the newest matches and page them here", async () => {

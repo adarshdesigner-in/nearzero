@@ -749,7 +749,7 @@ describe("the Deployments page (spec 32.18)", () => {
           url.searchParams.get("project") === agent.projectId &&
           url.searchParams.get("environment") === blogEnvironment,
       );
-      await page.locator(".nz-empty-title", { hasText: "No deployments found" }).waitFor();
+      await page.locator(".nz-empty-title", { hasText: "No deployments match" }).waitFor();
       expect(await shownRows(page)).toEqual([]);
 
       // Back to every project: only Blog's deployment is in that environment.

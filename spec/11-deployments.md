@@ -10,7 +10,7 @@ Sidebar → **Deployments** (people who can see deployments; members see only th
 - Columns: **Service** (with its project), **Status** (with "Current" beside the live deploy), **Commit** (the message), **Deployed** (time), and an ⓘ with the environment, branch, short commit, trigger (push, webhook, manual, Agent), how long it took ("… so far" while building) and why it failed.
 - Status words: Queued (waiting), Building (running), Active (the version serving now), Previous version (an older successful deploy of the same service), Failed (today shown as "Error"; 1.0 says "Failed" everywhere, matching the bell), Cancelled, Not running, Removed (the service was deleted).
 - Running and queued rows update live (today the list does not refresh).
-- Empty: "No deployments found / Deployment history and queued deployments appear here."
+- Empty: "No deployments found / Deployment history and queued deployments appear here." When a search or filter matches nothing: "No deployments match / Try adjusting your search or filters.", with **Clear filters**.
 
 ## 11.2 Detail
 

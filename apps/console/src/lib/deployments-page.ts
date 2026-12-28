@@ -55,6 +55,32 @@ export function deploymentsQuery(params: URLSearchParams): DeploymentsView {
   };
 }
 
+/** The empty list's words: a search or filter that matches nothing says so and offers to clear it. */
+export function deploymentsEmptyState(query: DeploymentsView): {
+  title: string;
+  text: string;
+  filtered: boolean;
+} {
+  const filtered = Boolean(
+    query.search ||
+      query.project ||
+      query.environment ||
+      (query.status && query.status !== "all") ||
+      (query.type && query.type !== "all"),
+  );
+  return filtered
+    ? {
+        title: "No deployments match",
+        text: "Try adjusting your search or filters.",
+        filtered,
+      }
+    : {
+        title: "No deployments found",
+        text: "Deployment history and queued deployments appear here.",
+        filtered,
+      };
+}
+
 /** The address of another page of the same view; filters at their defaults stay out. */
 export function pageHref(base: string, query: DeploymentsView, page: number): string {
   const params = new URLSearchParams();
