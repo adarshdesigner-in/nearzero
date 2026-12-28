@@ -155,13 +155,13 @@ const canCreate = list?.can.create ?? false;
           <TableWrap label="Tasks" class="nz-tasks-table nz-table-wrap--flush">
             <thead>
               <tr>
-                <th aria-sort={sortState("name")}><a class="nz-sort-link" href={sortHref("name")}>Name{arrow("name") && <Icon name={arrow("name") ?? "sort"} />}</a></th>
-                <th class="nz-col-optional">Description</th>
-                <th class="nz-col-optional">Runs on</th>
-                {sortColumns.map((column) => <th class="nz-col-optional" aria-sort={sortState(column.key)}><a class="nz-sort-link" href={sortHref(column.key)}>{column.label}{arrow(column.key) && <Icon name={arrow(column.key) ?? "sort"} />}</a></th>)}
-                <th class="nz-col-optional">Last run</th>
-                <th class="nz-col-optional" aria-sort={sortState("created")}><a class="nz-sort-link" href={sortHref("created")}>Created{arrow("created") && <Icon name={arrow("created") ?? "sort"} />}</a></th>
-                <th class="nz-tasks-actions-head">Actions</th>
+                <th scope="col" aria-sort={sortState("name")}><a class="nz-sort-link" href={sortHref("name")}>Name{arrow("name") && <Icon name={arrow("name") ?? "sort"} />}</a></th>
+                <th scope="col" class="nz-col-optional">Description</th>
+                <th scope="col" class="nz-col-optional">Runs on</th>
+                {sortColumns.map((column) => <th scope="col" class="nz-col-optional" aria-sort={sortState(column.key)}><a class="nz-sort-link" href={sortHref(column.key)}>{column.label}{arrow(column.key) && <Icon name={arrow(column.key) ?? "sort"} />}</a></th>)}
+                <th scope="col" class="nz-col-optional">Last run</th>
+                <th scope="col" class="nz-col-optional" aria-sort={sortState("created")}><a class="nz-sort-link" href={sortHref("created")}>Created{arrow("created") && <Icon name={arrow("created") ?? "sort"} />}</a></th>
+                <th scope="col" class="nz-tasks-actions-head">Actions</th>
               </tr>
             </thead>
             <tbody>
