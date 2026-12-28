@@ -114,10 +114,12 @@ describe("the Deployments table fits the page (spec 32.18)", () => {
   const page = read("pages/[workspace]/dashboard/deployments/index.astro");
 
   test("Service with its project, Status, Commit, Deployed and an ⓘ; no Server (spec 21.14)", () => {
-    const heads = [...page.matchAll(/<th class="[^"]*">([^<]+)<\/th>/g)].map((match) => match[1]);
+    const heads = [...page.matchAll(/<th scope="col" class="[^"]*">([^<]+)<\/th>/g)].map(
+      (match) => match[1],
+    );
     expect(heads).toEqual(["Service", "Status", "Commit", "Deployed"]);
     expect(page).toContain(
-      '<th class="nz-deploy-col-more"><span class="nz-visually-hidden">Details</span></th>',
+      '<th scope="col" class="nz-deploy-col-more"><span class="nz-visually-hidden">Details</span></th>',
     );
     expect(page).not.toContain("item.server");
     expect(page).toContain('class="nz-deploy-col-status" data-status-cell');
