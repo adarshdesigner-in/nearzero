@@ -56,6 +56,7 @@ const status = SERVER_STATUS_FILTERS.some(
 
 let servers: ServerRecord[] = [];
 let problem: string | null = null;
+let forbidden = false;
 const [listed, keysListed, controlAddress, targets] = await Promise.all([
   ctx.data.servers({ q: q || undefined, status }).catch((error: unknown) => error),
   // People who add servers pick a saved key in Add server, with or without the keys tab (G3-06).
@@ -65,8 +66,10 @@ const [listed, keysListed, controlAddress, targets] = await Promise.all([
   ctx.data.targets().catch(() => []),
 ]);
 if (Array.isArray(listed)) servers = listed;
-else if (isApiError(listed) && listed.code === "forbidden")
+else if (isApiError(listed) && listed.code === "forbidden") {
   problem = "You do not have access to servers.";
+  forbidden = true;
+}
 else if (isApiError(listed) && listed.code !== "control_unreachable")
   problem = "Could not load servers. Try refreshing the page.";
 else throw listed;
@@ -135,7 +138,15 @@ const tabs = [
     {
       tab === "servers" &&
         (problem ? (
-          <div class="nz-body"><EmptyState title={problem} /></div>
+          <div class="nz-body">
+            {forbidden ? (
+              <EmptyState title={problem} />
+            ) : (
+              <EmptyState title={problem}>
+                <Button variant="outline" icon="refresh" href={Astro.url.pathname + Astro.url.search}>Refresh</Button>
+              </EmptyState>
+            )}
+          </div>
         ) : (
           <div class="nz-body">
             {servers.length === 0 && !host ? (
