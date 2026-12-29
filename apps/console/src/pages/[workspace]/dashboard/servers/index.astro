@@ -69,8 +69,7 @@ if (Array.isArray(listed)) servers = listed;
 else if (isApiError(listed) && listed.code === "forbidden") {
   problem = "You do not have access to servers.";
   forbidden = true;
-}
-else if (isApiError(listed) && listed.code !== "control_unreachable")
+} else if (isApiError(listed) && listed.code !== "control_unreachable")
   problem = "Could not load servers. Try refreshing the page.";
 else throw listed;
 const keys = keysListed ?? [];
