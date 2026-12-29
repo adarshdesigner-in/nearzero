@@ -175,7 +175,9 @@ const rowFacts = (item: DeploymentView): [string, string][] =>
 
       {
         failure ? (
-          <EmptyState title="Could not load deployments" text={failure} />
+          <EmptyState title="Could not load deployments" text={failure}>
+            <Button variant="outline" icon="refresh" href={Astro.url.pathname + Astro.url.search}>Refresh</Button>
+          </EmptyState>
         ) : !page || page.deployments.length === 0 ? (
           <EmptyState title="No deployments found" text="Deployment history and queued deployments appear here." />
         ) : (
