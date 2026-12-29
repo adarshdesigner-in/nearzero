@@ -313,7 +313,7 @@ const refreshedText = page
     ) : !page ? (
       <>
         <PageHead title="Analytics" />
-        <div class="nz-body"><EmptyState title="Could not load Analytics" text={failure ?? "Try refreshing."} /></div>
+        <div class="nz-body"><EmptyState title="Could not load Analytics" text={failure ?? "Try refreshing."}><Button variant="outline" icon="refresh" href={Astro.url.pathname + Astro.url.search}>Refresh</Button></EmptyState></div>
       </>
     ) : (
       <div class="nz-fill nz-analytics-page" data-analytics-page>
