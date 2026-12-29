@@ -241,7 +241,9 @@ const refreshedText = page
 <div class="nz-body nz-logs" data-analytics-page data-project-logs>
   {view === "requests" ? (
     !page ? (
-      <EmptyState title="Could not load the requests" text={failed ? "The request log can't be read right now. Try again in a moment." : "Try refreshing."} />
+      <EmptyState title="Could not load the requests" text={failed ? "The request log can't be read right now. Try again in a moment." : "Try refreshing."}>
+        <Button variant="outline" icon="refresh" href={Astro.url.pathname + Astro.url.search}>Refresh</Button>
+      </EmptyState>
     ) : (
       <>
         <form class="nz-analytics-filters nz-logs-filters" method="get" action={base} data-analytics-filters data-logs-requests>
