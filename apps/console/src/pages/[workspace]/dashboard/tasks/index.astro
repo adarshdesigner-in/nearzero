@@ -141,7 +141,7 @@ const canCreate = list?.can.create ?? false;
 
     {
       failure ? (
-        <div class="nz-body"><EmptyState title="Could not load tasks" text={failure} /></div>
+        <div class="nz-body"><EmptyState title="Could not load tasks" text={failure}><Button variant="outline" icon="refresh" href={Astro.url.pathname + Astro.url.search}>Refresh</Button></EmptyState></div>
       ) : !list || list.tasks.length === 0 ? (
         <div class="nz-body">
           <EmptyState title={emptyState.title} text={emptyState.text}>
